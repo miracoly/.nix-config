@@ -31,7 +31,7 @@ in {
             names = ["JetBrainsMonoNLNerdFont"];
             size = 10.0;
           };
-          statusCommand = "i3status";
+          statusCommand = "i3status-kbd";
           trayOutput = "primary";
         }
       ];

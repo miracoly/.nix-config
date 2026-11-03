@@ -1,4 +1,40 @@
-{...}: {
+{pkgs, ...}: let
+  # i3status has no keyboard layout module, so wrap its JSON output and
+  # prepend the current xkb group. Layout groups come from setxkbmap in i3.
+  i3status-kbd = pkgs.writeShellApplication {
+    name = "i3status-kbd";
+    runtimeInputs = [pkgs.i3status pkgs.xkb-switch pkgs.procps];
+    text = ''
+      layout() {
+        case "$(xkb-switch -p)" in
+          "de(us)") echo "en" ;;
+          "de(qwerty)") echo "de" ;;
+          *) xkb-switch -p ;;
+        esac
+      }
+
+      # refresh i3status immediately when the layout changes
+      xkb-switch -W | while read -r _; do pkill -USR1 -x i3status || true; done >/dev/null &
+      trap 'kill 0' EXIT
+
+      i3status | {
+        # pass through header and opening bracket of the infinite array
+        read -r line && echo "$line"
+        read -r line && echo "$line"
+        while read -r line; do
+          prefix=""
+          if [[ $line == ,* ]]; then
+            prefix=","
+            line=''${line#,}
+          fi
+          echo "''${prefix}[{\"name\":\"keyboard\",\"full_text\":\"$(layout)\"},''${line#[}"
+        done
+      }
+    '';
+  };
+in {
+  home.packages = [i3status-kbd];
+
   programs.i3status = {
     enable = true;
     general = {
@@ -44,7 +80,7 @@
       "disk /" = {
         position = 4;
         settings = {
-          format = "DISK %used / %total";
+          format = "%used / %total";
           prefix_type = "custom";
           low_threshold = 10;
         };
