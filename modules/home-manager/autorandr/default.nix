@@ -1,8 +1,4 @@
-{
-  pkgs,
-  lib,
-  ...
-}: let
+{pkgs, ...}: let
   set-dpi = pkgs.callPackage ../../../derivations/set-dpi.nix {};
 in {
   programs.autorandr = {
@@ -27,7 +23,7 @@ in {
             #!/usr/bin/env bash
             ${pkgs.i3}/bin/i3-msg restart
             ${set-dpi}/bin/set-dpi 250
-            ${pkgs.feh}/bin/feh --bg-center ~/Pictures/wallpaper/8k/surreal-6645614.jpg &
+            ${pkgs.feh}/bin/feh --bg-center ~/Pictures/wallpaper/8k/everforest_v2.jpg &
             ${pkgs.libnotify}/bin/notify-send "autorandr" "profile mobile loaded"
           '';
         };
@@ -62,7 +58,7 @@ in {
             #!/usr/bin/env bash
             ${pkgs.i3}/bin/i3-msg restart
             ${set-dpi}/bin/set-dpi 152
-            ${pkgs.feh}/bin/feh --bg-tile ~/Pictures/wallpaper/8k/surreal-6645614.jpg &
+            ${pkgs.feh}/bin/feh --bg-tile ~/Pictures/wallpaper/8k/everforest_v2.jpg &
             ${pkgs.libnotify}/bin/notify-send "autorandr" "profile homeoffice loaded"
           '';
         };

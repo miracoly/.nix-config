@@ -262,11 +262,11 @@
     "wallpaper": {
       "flake": false,
       "locked": {
-        "lastModified": 1673105892,
-        "narHash": "sha256-ueQ2zS+7QCmzufVJU8QhalFAqLsIjfFrEjCOOyzOjRY=",
+        "lastModified": 1796411828,
+        "narHash": "sha256-sxchU5eaPq+XH7Bexbcep9iA9QbdWMet9moQz4sJBDQ=",
         "owner": "miracoly",
         "repo": "wallpaper",
-        "rev": "ce154aea19b67a1df1159f12e1aedaeb20f6354a",
+        "rev": "3b648a4b98398f798d6805bf70221f9b856acda2",
         "type": "github"
       },
       "original": {

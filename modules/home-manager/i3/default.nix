@@ -169,7 +169,7 @@ in {
         }
         # TODO - image does not exist in setup
         {
-          command = "feh --bg-tile ~/Pictures/wallpaper/8k/surreal-6645614.jpg &";
+          command = "feh --bg-tile ~/Pictures/wallpaper/8k/everforest_v2.jpg &";
           always = true;
           notification = false;
         }
