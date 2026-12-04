@@ -3,6 +3,7 @@ _: {
     ./autorandr
     ./copyq
     ./dunst
+    ./gtk
     ./i3
     ./i3status
     ./kitty
