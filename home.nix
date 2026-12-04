@@ -301,8 +301,6 @@
   services = {
     autorandr.enable = false;
 
-    dunst.enable = true;
-
     flameshot.enable = true;
 
     gpg-agent = {
