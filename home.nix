@@ -299,8 +299,6 @@
   services = {
     autorandr.enable = false;
 
-    flameshot.enable = true;
-
     gpg-agent = {
       enable = true;
       enableSshSupport = true;

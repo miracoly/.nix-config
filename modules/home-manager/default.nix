@@ -3,6 +3,7 @@ _: {
     ./autorandr
     ./copyq
     ./dunst
+    ./flameshot
     ./gtk
     ./i3
     ./i3status
