@@ -3,8 +3,7 @@ _: {
     enable = true;
     font.name = "JetBrainsMonoNLNerdFont";
     font.size = 12;
-    settings = import ./settings.nix;
-    # theme = "Monokai Pro (Filter Machine)";
+    themeFile = "everforest_dark_hard";
     keybindings = {
       # unmap conflicts with neovim
       # "ctrl+shift+b" = "no_op";
