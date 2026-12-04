@@ -1,7 +1,11 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-{pkgs, ...}: {
+{
+  pkgs,
+  wallpaper,
+  ...
+}: {
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -75,6 +79,10 @@
     "application/gzip"
   ] (_: "engrampa.desktop");
 
+  # System-wide so the LightDM greeter (running as the lightdm user) can use
+  # it; the user session gets the same font via Home Manager.
+  fonts.packages = [pkgs.nerd-fonts.jetbrains-mono];
+
   services = {
     # Virus scanning on demand only: keep the signature DB fresh via the
     # freshclam timer, but run no clamd daemon, no scheduled scan and no
@@ -147,6 +155,35 @@
       # };
 
       # displayManager.defaultSession = "xfce+i3";
+
+      # LightDM is the implicit default display manager here, with the GTK
+      # greeter. Theme it like the user session (Everforest, see
+      # modules/home-manager/gtk). The greeter runs as the lightdm user and
+      # cannot read /home/mira, so the wallpaper comes from the flake input in
+      # the Nix store, not from the Home Manager symlink in ~/Pictures.
+      displayManager.lightdm = {
+        background = "${wallpaper}/8k/everforest_v2.jpg";
+        greeters.gtk = {
+          theme = {
+            name = "Everforest-Green-Dark";
+            package = pkgs.everforest-gtk-theme;
+          };
+          iconTheme = {
+            name = "Everforest-Dark";
+            package = pkgs.everforest-gtk-theme;
+          };
+          # Same cursor and font as the user session (home.nix pointerCursor,
+          # kitty/i3/rofi font).
+          cursorTheme = {
+            name = "Vanilla-DMZ";
+            package = pkgs.vanilla-dmz;
+            size = 48;
+          };
+          extraConfig = ''
+            font-name = JetBrainsMonoNL Nerd Font 11
+          '';
+        };
+      };
     };
   };
 

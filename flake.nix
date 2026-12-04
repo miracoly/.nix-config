@@ -118,6 +118,7 @@
       nixosConfigurations = {
         miras-xps-9730 = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = {inherit (inputs) wallpaper;};
           modules = [
             ./configuration.nix
             ./hosts/xps9730.nix
@@ -128,6 +129,7 @@
 
         miras-xps-93xx = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = {inherit (inputs) wallpaper;};
           modules = [
             ./configuration.nix
             ./hosts/xps93xx.nix
