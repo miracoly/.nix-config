@@ -379,14 +379,6 @@
       };
     };
 
-    thunderbird = {
-      enable = true;
-
-      profiles.miracoly = {
-        isDefault = true;
-      };
-    };
-
     zathura = {
       enable = true;
       extraConfig = ''

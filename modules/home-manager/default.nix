@@ -11,6 +11,7 @@ _: {
     ./picom
     ./redshift
     ./rofi
+    ./thunderbird
     ./vscode
     ./xsettingsd
     ./zsh
