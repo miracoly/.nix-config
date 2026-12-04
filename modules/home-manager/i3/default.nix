@@ -4,6 +4,27 @@
   ...
 }: let
   set-dpi = pkgs.callPackage ../../../derivations/set-dpi.nix {};
+
+  everforest = import ../everforest-palette.nix;
+
+  # i3bar button color class where border and background share one color.
+  buttonColor = color: text: {
+    border = color;
+    background = color;
+    inherit text;
+  };
+
+  # i3 client color class where border, background and child border share one color.
+  windowColor = {
+    color,
+    text,
+    indicator ? color,
+  }: {
+    border = color;
+    background = color;
+    childBorder = color;
+    inherit text indicator;
+  };
 in {
   xsession.windowManager.i3 = {
     enable = true;
@@ -18,10 +39,16 @@ in {
     in {
       bars = [
         {
-          colors = {
-            background = "#455559aa";
-            statusline = "#FFF5F4";
-            separator = "#8F736F";
+          colors = with everforest; {
+            # "aa" alpha keeps the bar translucent (i3bar runs with --transparency).
+            background = "${bg0}aa";
+            statusline = fg;
+            separator = grey1;
+            focusedWorkspace = buttonColor green bg0;
+            activeWorkspace = buttonColor bg2 fg;
+            inactiveWorkspace = buttonColor bg1 grey2;
+            urgentWorkspace = buttonColor red bg0;
+            bindingMode = buttonColor orange bg0;
           };
           extraConfig = ''
             separator_symbol " | "
@@ -35,7 +62,30 @@ in {
           trayOutput = "primary";
         }
       ];
-      colors.background = "#282420";
+      colors = with everforest; {
+        background = bg0;
+        focused = windowColor {
+          color = green;
+          text = bg0;
+          indicator = aqua;
+        };
+        focusedInactive = windowColor {
+          color = bg2;
+          text = fg;
+        };
+        unfocused = windowColor {
+          color = bg1;
+          text = grey2;
+        };
+        urgent = windowColor {
+          color = red;
+          text = bg0;
+        };
+        placeholder = windowColor {
+          color = bg0;
+          text = fg;
+        };
+      };
       floating.border = 0;
       fonts = {
         names = ["JetBrainsMonoNLNerdFont"];

@@ -1,4 +1,6 @@
 {pkgs, ...}: let
+  everforest = import ../everforest-palette.nix;
+
   # i3status has no keyboard layout module, so wrap its JSON output and
   # prepend the current xkb group. Layout groups come from setxkbmap in i3.
   i3status-kbd = pkgs.writeShellApplication {
@@ -40,9 +42,9 @@ in {
     general = {
       output_format = "i3bar";
       colors = true;
-      color_good = "#82DAB4";
-      color_degraded = "#FFD598";
-      color_bad = "#FFA987";
+      color_good = everforest.green;
+      color_degraded = everforest.yellow;
+      color_bad = everforest.red;
       interval = 5;
     };
     modules = {
