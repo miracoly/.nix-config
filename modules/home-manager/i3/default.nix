@@ -4,6 +4,7 @@
   ...
 }: let
   set-dpi = pkgs.callPackage ../../../derivations/set-dpi.nix {};
+  lock-screen = pkgs.callPackage ../../../derivations/lock-screen.nix {};
 
   everforest = import ../everforest-palette.nix;
 
@@ -126,7 +127,7 @@ in {
           "${mod}+Shift+f" = "exec rofi -show filebrowser -modi filebrowser";
           "${mod}+Shift+s" = "exec --no-startup-id rofi-systemd";
           "${mod}+Shift+mod1+p" = "exec rofi -show p -modi p:'rofi-power-menu'";
-          "${mod}+Shift+mod1+l" = "exec --no-startup-id ${pkgs.i3lock-fancy-rapid}/bin/i3lock-fancy-rapid 5 3";
+          "${mod}+Shift+mod1+l" = "exec --no-startup-id ${lock-screen}/bin/lock-screen";
           "${mod}+Shift+mod1+h" = "exec --no-startup-id ${set-dpi}/bin/set-dpi 152";
           "${mod}+Shift+mod1+m" = "exec --no-startup-id ${set-dpi}/bin/set-dpi 200";
           "Print" = "exec flameshot gui";
