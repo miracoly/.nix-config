@@ -20,6 +20,13 @@
     gtk4.theme = config.gtk.theme;
   };
 
+  # Let Qt apps (copyq, keepassxc, kate, ...) follow the GTK theme: dialogs,
+  # fonts, icons and, on Qt 6, the color palette.
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+  };
+
   # The Everforest icon theme inherits from Yaru; without it, missing icons
   # fall back straight to hicolor.
   home.packages = [pkgs.yaru-theme];
