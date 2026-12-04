@@ -1,5 +1,6 @@
 _: {
   imports = [
+    ./aerc
     ./autorandr
     ./copyq
     ./dunst
