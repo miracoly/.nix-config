@@ -41,6 +41,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rofi-themes-collection = {
+      url = "github:newmanls/rofi-themes-collection/master";
+      flake = false;
+    };
+
     wallpaper = {
       url = "github:miracoly/wallpaper/main";
       flake = false;
@@ -73,6 +78,7 @@
             cpp-core-guidelines
             dnd-latex-template
             purescript-overlay
+            rofi-themes-collection
             wallpaper
             ;
           pkgs-unstable = import inputs.nixpkgs-unstable {

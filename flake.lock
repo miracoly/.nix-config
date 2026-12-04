@@ -211,6 +211,23 @@
         "type": "github"
       }
     },
+    "rofi-themes-collection": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1784378246,
+        "narHash": "sha256-YdsuzmpU/fokvF1/vKuiK/eOLFGfhJcFu8HvUIqx9Ao=",
+        "owner": "newmanls",
+        "repo": "rofi-themes-collection",
+        "rev": "911cc27afe9c66d7e2cb06a47c905d046ea3dfd2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "newmanls",
+        "ref": "master",
+        "repo": "rofi-themes-collection",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "cpp-core-guidelines": "cpp-core-guidelines",
@@ -223,6 +240,7 @@
         "pre-commit-hooks": "pre-commit-hooks",
         "private": "private",
         "purescript-overlay": "purescript-overlay",
+        "rofi-themes-collection": "rofi-themes-collection",
         "wallpaper": "wallpaper"
       }
     },
