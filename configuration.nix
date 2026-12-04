@@ -58,6 +58,23 @@
     };
   };
 
+  # thunar-archive-plugin only offers "Extract here" when the default app for
+  # the archive type has a .tap wrapper in the plugin itself. engrampa has one
+  # (unlike xarchiver, whose .tap lives in its own package) and is GTK 3, so it
+  # picks up the Everforest GTK theme. Without this, zip/tar defaulted to
+  # zathura-cb, the comic book reader.
+  xdg.mime.defaultApplications = pkgs.lib.genAttrs [
+    "application/zip"
+    "application/x-tar"
+    "application/x-compressed-tar"
+    "application/x-bzip-compressed-tar"
+    "application/x-xz-compressed-tar"
+    "application/x-zstd-compressed-tar"
+    "application/x-7z-compressed"
+    "application/x-rar"
+    "application/gzip"
+  ] (_: "engrampa.desktop");
+
   services = {
     # Virus scanning on demand only: keep the signature DB fresh via the
     # freshclam timer, but run no clamd daemon, no scheduled scan and no
@@ -200,6 +217,7 @@
     systemPackages = with pkgs; [
       alsa-utils
       arandr
+      engrampa # archive manager behind thunar-archive-plugin
       firefox
       gitFull
       jmtpfs
