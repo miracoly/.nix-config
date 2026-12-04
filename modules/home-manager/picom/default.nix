@@ -40,7 +40,7 @@
       blur = {
         method = "dual_kawase";
         size = 8;
-        strenght = 1;
+        strength = 1;
         background = true;
         kern = "3x3box";
         background-exclude = [
