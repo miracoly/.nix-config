@@ -135,7 +135,6 @@
       pkgs-unstable.jetbrains.pycharm
       jq
       k8s-helm
-      k9s
       kdePackages.kate
       keepassxc
       kind

@@ -6,6 +6,7 @@ _: {
     ./gtk
     ./i3
     ./i3status
+    ./k9s
     ./kitty
     ./lazyvim
     ./picom
