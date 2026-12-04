@@ -17,6 +17,7 @@ _: {
     ./vscode
     ./xsettingsd
     ./yazi
+    ./zathura
     ./zsh
   ];
 }
