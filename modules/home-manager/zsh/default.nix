@@ -1,52 +1,65 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;
     enableCompletion = true;
-    initContent = ''
-      [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-      [[ ! -f ~/.kubeconfig-picker.zsh ]] || source ~/.kubeconfig-picker.zsh
-
-      decode_base64_url() {
-        local len=$((''${#1} % 4))
-        local result="$1"
-        if [ $len -eq 2 ]; then result="$1"'=='
-        elif [ $len -eq 3 ]; then result="$1"'='
+    initContent = lib.mkMerge [
+      # Powerlevel10k instant prompt: must stay at the very top of .zshrc.
+      # Shows the prompt immediately and buffers input while the rest loads.
+      (lib.mkBefore ''
+        if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
+          source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
         fi
-        echo "$result" | tr '_-' '/+' | base64 -d
-      }
+      '')
+      ''
+        [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+        [[ ! -f ~/.kubeconfig-picker.zsh ]] || source ~/.kubeconfig-picker.zsh
 
-      decode_jwt() {
-        decode_base64_url "$(echo -n "$2" | cut -d "." -f "$1")" | jq .
-      }
-
-      unalias md 2>/dev/null
-      md() {
-        mkdir -p "$1" && cd "$1"
-      }
-
-      loop() {
-        n=$1; shift
-        ok=0; fail=0
-        i=1
-        while [ "$i" -le "$n" ]; do
-          "$@"
-          if [ $? -eq 0 ]; then
-            ok=$((ok+1))
-          else
-            fail=$((fail+1))
+        decode_base64_url() {
+          local len=$((''${#1} % 4))
+          local result="$1"
+          if [ $len -eq 2 ]; then result="$1"'=='
+          elif [ $len -eq 3 ]; then result="$1"'='
           fi
-          i=$((i+1))
-        done
-        printf "Success: %d  Failures: %d\n" "$ok" "$fail"
-      }
+          echo "$result" | tr '_-' '/+' | base64 -d
+        }
 
-      autoload -U +X bashcompinit && bashcompinit
-      complete -o nospace -C ${pkgs.terraform}/bin/terraform terraform
-      source ~/.azure-cli/az.completion
+        decode_jwt() {
+          decode_base64_url "$(echo -n "$2" | cut -d "." -f "$1")" | jq .
+        }
 
-      PROMPT_EOL_MARK=${"''"}
-    '';
+        unalias md 2>/dev/null
+        md() {
+          mkdir -p "$1" && cd "$1"
+        }
+
+        loop() {
+          n=$1; shift
+          ok=0; fail=0
+          i=1
+          while [ "$i" -le "$n" ]; do
+            "$@"
+            if [ $? -eq 0 ]; then
+              ok=$((ok+1))
+            else
+              fail=$((fail+1))
+            fi
+            i=$((i+1))
+          done
+          printf "Success: %d  Failures: %d\n" "$ok" "$fail"
+        }
+
+        autoload -U +X bashcompinit && bashcompinit
+        complete -o nospace -C ${pkgs.terraform}/bin/terraform terraform
+        source ~/.azure-cli/az.completion
+
+        PROMPT_EOL_MARK=${"''"}
+      ''
+    ];
     history = {
       extended = true;
       save = 1000000;
@@ -71,6 +84,11 @@
       {
         name = "zsh-autocomplete";
         src = zsh-autocomplete;
+      }
+      {
+        name = "powerlevel10k";
+        src = "${zsh-powerlevel10k}/share/zsh-powerlevel10k";
+        file = "powerlevel10k.zsh-theme";
       }
     ];
     sessionVariables = {
@@ -101,15 +119,6 @@
     };
     shellGlobalAliases = {
       DO = "--dry-run=client -o yaml";
-    };
-    zplug = {
-      enable = true;
-      plugins = [
-        {
-          name = "romkatv/powerlevel10k";
-          tags = ["as:theme" "depth:1"];
-        }
-      ];
     };
   };
   home.file.p10k.source = ./p10k.zsh;
