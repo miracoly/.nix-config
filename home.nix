@@ -139,7 +139,6 @@
       keepassxc
       kind
       kubectl
-      lazygit
       lazysql
       libnotify
       libreoffice

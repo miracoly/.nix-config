@@ -8,6 +8,7 @@ _: {
     ./i3status
     ./k9s
     ./kitty
+    ./lazygit
     ./lazyvim
     ./picom
     ./redshift
