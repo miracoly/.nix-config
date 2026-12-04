@@ -14,6 +14,7 @@ _: {
     ./thunderbird
     ./vscode
     ./xsettingsd
+    ./yazi
     ./zsh
   ];
 }
